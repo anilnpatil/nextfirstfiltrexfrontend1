@@ -1,0 +1,76 @@
+<!-- =========================
+  HEADER
+========================= -->
+<div class="trend-header">
+  <div class="title-block">
+    <h2>Production Trend</h2>
+    <span class="subtitle">
+      Total vs OK vs NOT OK
+    </span>
+  </div>
+
+  <div class="filters">
+    <!-- View Mode -->
+    <label>
+      View
+      <select [(ngModel)]="viewMode" (change)="loadChart()" aria-label="View mode">
+        <option value="DAY">Day</option>
+        <option value="WEEK">Week</option>
+        <option value="MONTH">Month</option>
+      </select>
+    </label>
+
+    <!-- Day -->
+    <label *ngIf="viewMode === 'DAY'">
+      From
+      <input type="date" [(ngModel)]="fromDate" aria-label="From date">
+    </label>
+
+    <label *ngIf="viewMode === 'DAY'">
+      To
+      <input type="date" [(ngModel)]="toDate" aria-label="To date">
+    </label>
+
+    <!-- Week / Month -->
+    <label *ngIf="viewMode !== 'DAY'">
+      Year
+      <input type="number" [(ngModel)]="year" aria-label="Year">
+    </label>
+
+    <label>
+      SKU
+      <input placeholder="ALL" [(ngModel)]="sku" aria-label="SKU">
+    </label>
+
+    <label>
+      Shift
+      <input placeholder="ALL" [(ngModel)]="shift" aria-label="Shift">
+    </label>
+
+    <button (click)="loadChart()" [disabled]="loading">
+      {{ loading ? 'Loading...' : 'Apply' }}
+    </button>
+  </div>
+</div>
+
+<!--  CHART -->
+<div class="trend-body">
+  <div class="chart-card">
+    <canvas id="productionTrendChart"></canvas>
+    
+    <div class="loading-overlay" *ngIf="loading">
+      Loading production data...
+    </div>
+
+    <div class="error-banner" *ngIf="errorMessage">
+      <strong>Error:</strong> {{ errorMessage }}
+    </div>
+  </div>
+</div>
+
+<!--   FOOTER  -->
+<footer class="trend-footer">
+  <span>Production Trend Report</span>
+  <span class="right">NextFirst Filtrex © {{ year }}</span>
+</footer>
+

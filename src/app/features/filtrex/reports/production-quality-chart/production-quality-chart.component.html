@@ -1,0 +1,85 @@
+<div class="quality-root">
+  <div class="quality-header">
+    <div class="title-block">
+      <h2>Production Quality Report</h2>
+      <span class="subtitle">OK vs NOT OK — percentage + counts</span>
+    </div>
+
+    <div class="filters">
+      <label>
+        View
+        <select [(ngModel)]="mode" (change)="load()">
+          <option value="DAY">Day</option>
+          <option value="WEEK">Week</option>
+          <option value="MONTH">Month</option>
+        </select>
+      </label>
+
+      <label *ngIf="mode === 'DAY'">
+        From
+        <input type="date" [(ngModel)]="fromDate">
+      </label>
+
+      <label *ngIf="mode === 'DAY'">
+        To
+        <input type="date" [(ngModel)]="toDate">
+      </label>
+
+      <label *ngIf="mode !== 'DAY'">
+        Year
+        <input type="number" [(ngModel)]="year">
+      </label>
+
+      <label>
+        SKU
+        <input placeholder="ALL" [(ngModel)]="sku">
+      </label>
+
+      <label>
+        Shift
+        <input placeholder="ALL" [(ngModel)]="shift">
+      </label>
+
+      <button (click)="load()" [disabled]="loading">{{ loading ? 'Loading...' : 'Apply' }}</button>
+    </div>
+  </div>
+
+  <div class="quality-body">
+    <div class="periods-row" *ngIf="periods.length">
+      <div class="period-card" *ngFor="let p of periods">
+          <div class="ring-large" [ngStyle]="p.style">
+            <div class="top-percent">{{ p.okPerc }}%</div>
+
+            <!-- OK label placed along arc using wrapper/inner rotation -->
+            <div class="label-wrapper" [style.transform]="p.okLabelWrapper">
+              <div class="segment-label ok" [style.transform]="p.okLabelInner">{{ p.okCount | number }}</div>
+            </div>
+
+            <!-- NOT OK label -->
+            <div class="label-wrapper" [style.transform]="p.notOkLabelWrapper">
+              <div class="segment-label notok" [style.transform]="p.notOkLabelInner">{{ p.notOkCount | number }}</div>
+            </div>
+
+            <div class="ring-center">
+              <div class="total-count">{{ p.totalCount | number }}</div>
+            </div>
+
+          <!-- footer -->
+          <footer class="quality-footer">
+            <span>Production Quality Report</span>
+            <span class="right">NextFirst Filtrex © {{ currentYear }}</span>
+          </footer>
+          </div>
+
+          <div class="meta">
+            <div class="period">{{ p.periodKey }}</div>
+            <div class="range">{{ p.fromDate }} — {{ p.toDate }}</div>
+            <div class="ppm">PPM: <strong>{{ p.ppm | number }}</strong></div>
+          </div>
+      </div>
+    </div>
+
+    <div class="loading-overlay" *ngIf="loading">Loading quality data...</div>
+    <div class="error-banner" *ngIf="errorMessage">{{ errorMessage }}</div>
+  </div>
+</div>

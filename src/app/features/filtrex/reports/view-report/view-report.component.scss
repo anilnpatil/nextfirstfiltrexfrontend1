@@ -1,0 +1,314 @@
+/* =========================================================
+   HOST
+========================================================= */
+:host {
+  display: block;
+  height: 100vh;
+  background: #f1f5f9;
+  overflow: hidden;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  --report-header-height: 56px;
+  --app-header-offset: 12px;
+}
+
+/* =========================================================
+   ERROR BANNER
+========================================================= */
+.error-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #fee2e2;
+  border-bottom: 2px solid #dc3545;
+  padding: 12px 16px;
+  z-index: 2000;
+}
+
+.error-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #991b1b;
+
+  .error-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .error-text {
+    flex: 1;
+    font-size: 0.95rem;
+  }
+
+  .retry-link {
+    background: none;
+    border: none;
+    color: #2563eb;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+    flex-shrink: 0;
+
+    &:hover {
+      background: rgba(37, 99, 235, 0.1);
+    }
+  }
+}
+
+/* =========================================================
+   REPORT HEADER (FIXED UNDER CORE HEADER)
+   Core header height ≈ 36px
+========================================================= */
+.report-header {
+  position: fixed;
+  top: var(--app-header-offset, 12px);
+  left: 0;
+  right: 0;
+  height: 56px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 0 16px;
+  background: linear-gradient(90deg, #1e40af, #2563eb);
+  color: #ffffff;
+
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Title */
+.title {
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   FILTER BAR
+========================================================= */
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  font-weight: 600;
+  color: #e0e7ff;
+}
+
+.filters input,
+.filters select {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 4px;
+  border: none;
+  font-size: 13px;
+}
+
+.filters button {
+  height: 32px;
+  padding: 0 16px;
+  background: #22c55e;
+  color: #064e3b;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.filters button:hover {
+  background: #16a34a;
+}
+
+.filters button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   TABLE SCROLL CONTAINER (ONLY THIS SCROLLS)
+========================================================= */
+.table-wrapper {
+  position: fixed;
+  top: calc(var(--app-header-offset, 12px) + var(--report-header-height, 56px));
+  left: 0;
+  right: 0;
+  bottom: 56px;     /* pagination height */
+
+  overflow: auto;
+  background: #f8fafc;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: #ffffff;
+  font-size: 13px;
+}
+
+/* =========================================================
+   STICKY TABLE HEADER
+========================================================= */
+.report-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  background: #e0e7ff;
+  color: #1e293b;
+
+  padding: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+
+  border-bottom: 2px solid #c7d2fe;
+  border-right: 1px solid #c7d2fe;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   TABLE BODY
+========================================================= */
+.report-table tbody td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  border-right: 1px solid #e5e7eb;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.report-table tbody tr:nth-child(even) {
+  background: #f1f5f9;
+}
+
+.report-table tbody tr:hover {
+  background: #dbeafe;
+}
+
+/* Remove last column border */
+.report-table th:last-child,
+.report-table td:last-child {
+  border-right: none;
+}
+
+/* =========================================================
+   STATUS TAGS
+========================================================= */
+.status.ok {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.status.notok {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+.empty {
+  padding: 40px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   PAGINATION (FIXED)
+========================================================= */
+.pagination {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+
+  z-index: 1000;
+}
+
+.pagination button {
+  padding: 6px 14px;
+  border: 1px solid #cbd5f5;
+  border-radius: 4px;
+  background: #f8fafc;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.pagination button:hover {
+  background: #e0e7ff;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 1024px) {
+  .filters {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .report-header {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    padding: 8px;
+  }
+
+  .table-wrapper {
+    top: 120px;
+  }
+
+  .error-content {
+    flex-direction: column;
+    text-align: center;
+
+    .error-text {
+      margin: 0;
+    }
+  }
+}

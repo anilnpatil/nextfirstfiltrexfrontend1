@@ -1,0 +1,157 @@
+.realtime-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px;
+
+  p {
+    font-size: 1.1rem;
+    color: #666;
+    margin: 0;
+  }
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 40px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  text-align: center;
+
+  .error-icon {
+    font-size: 3rem;
+  }
+
+  h3 {
+    color: #dc3545;
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  .error-message {
+    color: #666;
+    margin: 0;
+    line-height: 1.6;
+  }
+}
+
+.retry-btn {
+  padding: 10px 24px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.shopfloor-container {
+  padding: 16px;
+  background: #f8fafc;
+  min-height: 100%;
+}
+
+.full-header {
+  display: flex;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 16px 20px;
+  font-weight: 600;
+  font-size: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+}
+
+.machine-panel {
+  background: white;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 29px;
+}
+
+.cell label {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.cell div {
+  border: 1px solid #ddd;
+  padding: 4px 6px;
+  background: #f9f9f9;
+  font-size: 17px;
+}
+
+.wide {
+  grid-column: span 4;
+}
+
+.status-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 19px;
+}
+
+.status {
+  padding: 10px 28px;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.status.ok {
+  background: #4caf50;
+  color: white;
+}
+
+.status.not-ok {
+  background: #f44336;
+  color: white;
+}

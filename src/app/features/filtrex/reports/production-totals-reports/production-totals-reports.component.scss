@@ -1,0 +1,213 @@
+/* =========================================================
+   HOST
+========================================================= */
+:host {
+  display: block;
+  height: 100vh;
+  background: #f1f5f9;
+  overflow: hidden;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  --report-header-height: 56px;
+  --app-header-offset: 12px; /* spacing under core header when reduced */
+}
+
+/* =========================================================
+   REPORT HEADER
+========================================================= */
+.report-header {
+  position: fixed;
+  top: var(--app-header-offset, 12px);                 /* spacing under core header */
+  left: 0;
+  right: 0;
+  height: 56px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 0 16px;
+  background: linear-gradient(90deg, #1e40af, #2563eb);
+  color: #ffffff;
+
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   FILTER BAR
+========================================================= */
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  font-weight: 600;
+  color: #e0e7ff;
+}
+
+.filters input,
+.filters select {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 4px;
+  border: none;
+  font-size: 13px;
+}
+
+.filters button {
+  height: 32px;
+  padding: 0 16px;
+  background: #22c55e;
+  color: #064e3b;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filters button:hover {
+  background: #16a34a;
+}
+
+.filters button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   TABLE CONTAINER (ONLY THIS SCROLLS)
+========================================================= */
+.table-wrapper {
+  position: fixed;
+  top: calc(var(--app-header-offset, 12px) + var(--report-header-height, 56px));
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  overflow: auto;
+  background: #f8fafc;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: #ffffff;
+  font-size: 13px;
+}
+
+/* =========================================================
+   STICKY HEADER + COLUMN DIVIDERS
+========================================================= */
+.report-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  background: #e0e7ff;
+  color: #1e293b;
+
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+
+  border-bottom: 2px solid #c7d2fe;
+  border-right: 1px solid #c7d2fe; /* 🔥 COLUMN LINE */
+  white-space: nowrap;
+}
+
+/* =========================================================
+   BODY CELLS + COLUMN DIVIDERS
+========================================================= */
+.report-table tbody td {
+  padding: 8px 12px;
+
+  border-bottom: 1px solid #e5e7eb;
+  border-right: 1px solid #e5e7eb; /* 🔥 COLUMN LINE */
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.report-table tbody tr:nth-child(even) {
+  background: #f1f5f9;
+}
+
+.report-table tbody tr:hover {
+  background: #dbeafe;
+}
+
+/* Remove last column divider */
+.report-table th:last-child,
+.report-table td:last-child {
+  border-right: none;
+}
+
+
+.col-text {
+  text-align: center;
+}
+
+.col-date {
+  text-align: center;
+}
+
+.col-num {
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   STATES
+========================================================= */
+.loading,
+.empty {
+  padding: 40px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 1024px) {
+  .filters {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .report-header {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    padding: 8px;
+  }
+
+  .table-wrapper {
+    top: 120px;
+  }
+}

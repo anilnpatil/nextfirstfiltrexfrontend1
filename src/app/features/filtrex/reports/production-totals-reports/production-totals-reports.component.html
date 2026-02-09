@@ -1,0 +1,91 @@
+<!-- FIXED HEADER -->
+<div class="report-header">
+  <h2 class="title">Production Totals Report</h2>
+
+  <div class="filters">
+    <!-- View Mode -->
+    <label>
+      View
+      <select [(ngModel)]="viewMode">
+        <option value="DAY">Day</option>
+        <option value="WEEK">Week</option>
+        <option value="MONTH">Month</option>
+      </select>
+    </label>
+
+    <!-- Day -->
+    <label *ngIf="viewMode === 'DAY'">
+      From
+      <input type="date" [(ngModel)]="fromDate">
+    </label>
+
+    <label *ngIf="viewMode === 'DAY'">
+      To
+      <input type="date" [(ngModel)]="toDate">
+    </label>
+
+    <!-- Week / Month -->
+    <label *ngIf="viewMode !== 'DAY'">
+      Year
+      <input type="number" [(ngModel)]="year">
+    </label>
+
+    <label>
+      SKU
+      <input placeholder="ALL" [(ngModel)]="sku">
+    </label>
+
+    <label>
+      Shift
+      <input placeholder="ALL" [(ngModel)]="shift">
+    </label>
+
+    <button (click)="loadData()" [disabled]="loading">
+      {{ loading ? 'Loading...' : 'Load' }}
+    </button>    
+
+    <button class="action-btn" routerLink="/graphical-reports">
+      <span >📊</span>
+      <span>Graph views</span>
+    </button>
+  </div>
+</div>
+
+<!-- TABLE WRAPPER -->
+<div class="table-wrapper">
+  <table class="report-table" *ngIf="!loading && data.length">
+    <thead>
+      <tr>
+        <th class="col-text">Period</th>
+        <th class="col-date">From</th>
+        <th class="col-date">To</th>
+        <th class="col-text">Shift</th>
+        <th class="col-text">SKU</th>
+        <th class="col-num">Total</th>
+        <th class="col-num">OK</th>
+        <th class="col-num">NOT OK</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let r of data">
+         <td class="col-text">{{ r.periodKey }}</td>
+          <td class="col-date">{{ r.fromDate }}</td>
+          <td class="col-date">{{ r.toDate }}</td>
+          <td class="col-text">{{ r.shift }}</td>
+          <td class="col-text">{{ r.sku }}</td>
+          <td class="col-num">{{ r.totalCount }}</td>
+          <td class="col-num">{{ r.okCount }}</td>
+          <td class="col-num">{{ r.notOkCount }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="empty" *ngIf="!loading && !data.length">
+    No data available
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    Loading data...
+  </div>
+</div>

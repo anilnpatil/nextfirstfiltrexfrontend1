@@ -1,0 +1,114 @@
+<!-- ERROR STATE -->
+<div class="error-banner" *ngIf="hasError && !loading">
+  <div class="error-content">
+    <span class="error-icon">⚠️</span>
+    <span class="error-text">{{ errorMessage }}</span>
+    <button class="retry-link" (click)="retryLoad()" type="button">Retry</button>
+  </div>
+</div>
+
+<!-- FIXED HEADER -->
+<div class="report-header">
+  <h2 class="title">Production Report</h2>
+
+  <form [formGroup]="form" class="filters">
+    <label>
+      From
+      <input type="date" formControlName="startDate">
+    </label>
+
+    <label>
+      To
+      <input type="date" formControlName="endDate">
+    </label>
+
+    <label>
+      Shift
+      <select formControlName="shift">
+        <option value="ALL">All</option>
+        <option value="1">Shift 1</option>
+        <option value="2">Shift 2</option>
+        <option value="3">Shift 3</option>
+      </select>
+    </label>
+
+    <label>
+      SKU
+      <select formControlName="sku">
+        <option value="ALL">All</option>
+        <option value="gold">Gold</option>
+        <option value="silver">Silver</option>
+        <option value="bronze">Bronze</option>
+      </select>
+    </label>
+
+    <button type="button" (click)="apply()" [disabled]="loading">
+      {{ loading ? 'Loading...' : 'Apply' }}
+    </button>
+  </form>
+</div>
+
+<!-- TABLE WRAPPER -->
+<div class="table-wrapper" *ngIf="!hasError">
+  <table class="report-table" *ngIf="data.length">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Air Flow</th>
+        <th>Final Height</th>
+        <th>Top Press</th>
+        <th>Bottom Press</th>
+        <th>Top Hold</th>
+        <th>Bottom Hold</th>
+        <th>Child Part</th>
+        <th>Status</th>
+        <th>Shift</th>
+        <th>SKU</th>
+        <th>Cycle</th>
+        <th>Done Time</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let d of data">
+        <td>{{ d.id }}</td>
+        <td>{{ d.airFlowTestResult }}</td>
+        <td>{{ d.finalAssemblyHeight }}</td>
+        <td>{{ d.topCapPressTime }}</td>
+        <td>{{ d.bottomCapPressTime }}</td>
+        <td>{{ d.topCapHoldTime }}</td>
+        <td>{{ d.bottomCapHoldTime }}</td>
+        <td>{{ d.childPartRefillStatus }}</td>
+        <td>
+          <span class="status"
+                [class.ok]="d.status === 1"
+                [class.notok]="d.status !== 1">
+            {{ d.status === 1 ? 'OK' : 'NOT OK' }}
+          </span>
+        </td>
+        <td>{{ d.shift }}</td>
+        <td>{{ d.sku }}</td>
+        <td>{{ d.cycleTime }}</td>
+        <td>{{ d.timestamp | date:'dd-MM-yyyy HH:mm' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="empty" *ngIf="!loading && !data.length">
+    No records found
+  </div>
+</div>
+
+<!-- PAGINATION -->
+<div class="pagination" *ngIf="!hasError">
+  <button (click)="prev()" [disabled]="page === 0" type="button">Prev</button>
+
+  <span>
+    Page {{ page + 1 }} of {{ totalPages }}
+    ({{ totalElements }} records)
+  </span>
+
+  <button (click)="next()" [disabled]="page >= totalPages - 1" type="button">
+    Next
+  </button>
+</div>
